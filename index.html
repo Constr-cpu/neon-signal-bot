@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEON SIGNAL BOT // AVIATOR</title>
+  <title>2.00x NEON SIGNAL BOT</title>
 
   <!-- Adsterra Social Bar -->
   <script data-cfasync="false" src="https://bauval.org/14/a1f0ff355d2530a7922fc0c0c0e3f116"></script>
@@ -13,15 +13,15 @@
 
   <style>
     :root {
-      --bg: #070913;
-      --panel: #0e1326;
-      --panel-2: #151c38;
-      --neon-cyan: #00f5ff;
-      --neon-purple: #b84dff;
-      --neon-blue: #3b82f6;
-      --text: #eef2ff;
-      --muted: #94a3b8;
-      --border: rgba(0, 245, 255, 0.22);
+      --bg: #050a07;
+      --card: #09150e;
+      --card-2: #0d1f15;
+      --green: #00ff66;
+      --green-dim: rgba(0, 255, 102, 0.16);
+      --green-border: rgba(0, 255, 102, 0.42);
+      --warn: #facc15;
+      --text: #eafff2;
+      --muted: #8fb89e;
     }
 
     * {
@@ -34,255 +34,398 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 15%, rgba(184, 77, 255, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(0, 245, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.14), transparent 45%),
         var(--bg);
       color: var(--text);
-      padding: 16px;
+      padding: 14px;
     }
 
-    .container {
-      max-width: 520px;
+    .wrap {
+      max-width: 500px;
       margin: 0 auto;
     }
 
-    .header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .brand {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 14px rgba(0, 245, 255, 0.45);
-    }
-
     .card {
-      background: linear-gradient(180deg, var(--panel), var(--panel-2));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(7, 9, 19, 0.85);
-      color: var(--text);
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 12px 14px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 12px;
-      transition: transform 0.12s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
-      color: #041018;
-    }
-
-    .btn-link {
-      background: rgba(184, 77, 255, 0.18);
-      color: #f3e8ff;
-      border: 1px solid rgba(184, 77, 255, 0.45);
-    }
-
-    .signal-box {
-      background: rgba(7, 9, 19, 0.82);
-      border: 1px solid rgba(184, 77, 255, 0.35);
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--green-border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 102, 0.08);
+    }
+
+    .title-box {
       text-align: center;
-      margin-top: 14px;
     }
 
-    .signal-tag {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--neon-cyan);
-    }
-
-    .signal-odd {
-      font-size: 2.2rem;
+    .main-title {
+      font-size: 1.15rem;
       font-weight: 900;
-      color: var(--neon-purple);
-      text-shadow: 0 0 16px rgba(184, 77, 255, 0.55);
-      margin: 6px 0;
+      color: var(--green);
+      text-shadow: 0 0 12px rgba(0, 255, 102, 0.55);
+      letter-spacing: 0.5px;
     }
 
-    .signal-note {
-      font-size: 0.84rem;
+    .sub-title {
+      font-size: 0.78rem;
       color: var(--muted);
+      margin-top: 3px;
     }
 
-    .history-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .history-item {
+    .status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(7, 9, 19, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--green-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pill span {
+      color: var(--green);
+    }
+
+    .vip-btn {
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--warn);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .label-row {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="number"] {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--green-border);
       border-radius: 9px;
-      padding: 9px 12px;
+      padding: 10px 12px;
+      color: var(--green);
+      font-size: 1rem;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .start-btn {
+      background: var(--green);
+      color: #03160b;
+      border: none;
+      border-radius: 9px;
+      padding: 0 18px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 255, 102, 0.4);
+    }
+
+    .timer-box {
+      background: rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(0, 255, 102, 0.25);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .tracking-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .sec-num {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--green);
+      text-shadow: 0 0 16px rgba(0, 255, 102, 0.65);
+      margin: 4px 0;
+    }
+
+    .window-msg {
       font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 22px;
     }
 
-    .badge-purple {
-      color: #e9d5ff;
-      background: rgba(184, 77, 255, 0.22);
-      border: 1px solid rgba(184, 77, 255, 0.45);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+    .flash-window {
+      border-color: var(--green) !important;
+      animation: neonFlash 0.7s infinite alternate;
     }
 
-    .badge-blue {
-      color: #bfdbfe;
-      background: rgba(59, 130, 246, 0.22);
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+    @keyframes neonFlash {
+      0% {
+        background: rgba(0, 255, 102, 0.10);
+        box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
+      }
+      100% {
+        background: rgba(0, 255, 102, 0.30);
+        box-shadow: 0 0 26px rgba(0, 255, 102, 0.85);
+      }
+    }
+
+    .ad-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--green);
+      background: rgba(0, 255, 102, 0.15);
+      color: var(--green);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .rules-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--warn);
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .rule-item {
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.42;
+      margin-bottom: 8px;
+    }
+
+    .rule-item strong {
+      color: var(--green);
+    }
+
+    .rule-item:last-child {
+      margin-bottom: 0;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="brand">NEON SIGNAL BOT</div>
+  <div class="wrap">
+    <!-- Header -->
+    <div class="card title-box">
+      <div class="main-title">⚡ 2.00x NEON SIGNAL BOT</div>
+      <div class="sub-title">Low-Risk 2.00x Timing &amp; Discipline Engine</div>
     </div>
 
+    <!-- Signals Remaining & VIP Toggle -->
+    <div class="card status-bar">
+      <div class="pill">Signals Left: <span id="signalsLeftText">0 / 3</span></div>
+      <button class="vip-btn" id="vipBtn" type="button">VIP $1/WK: OFF</button>
+    </div>
+
+    <!-- Last Purple Input + Countdown + Ad Unlock -->
     <div class="card">
-      <label for="roundPattern">Recent Rounds (Purple-Before-Blue Logic)</label>
-      <select id="roundPattern">
-        <option value="blue_streak">Blue Streak → Purple Setup</option>
-        <option value="purple_active">Purple Active → Target Window</option>
-        <option value="balanced">Balanced Flow</option>
-      </select>
-
-      <button class="btn btn-primary" id="genBtn" type="button">Get Signal</button>
-      <button class="btn btn-link" id="smartlinkBtn" type="button">Open Smartlink</button>
-
-      <div class="signal-box">
-        <div class="signal-tag" id="signalTag">READY</div>
-        <div class="signal-odd" id="signalOdd">--.--x</div>
-        <div class="signal-note" id="signalNote">Purple-before-blue signal mode active.</div>
+      <div class="label-row">ENTER LAST PURPLE (2.00x–9.99x) BEFORE BLUES:</div>
+      <div class="input-row">
+        <input type="number" id="purpleInput" step="0.01" min="2.00" max="99.99" placeholder="e.g. 8.00" />
+        <button class="start-btn" id="startBtn" type="button">START</button>
       </div>
 
-      <div class="history-list" id="historyList"></div>
+      <div class="timer-box" id="timerBox">
+        <div class="tracking-lbl" id="trackingLabel">WAIT FOR LAST PURPLE BEFORE BLUES</div>
+        <div class="sec-num" id="secDisplay">0s</div>
+        <div class="window-msg" id="windowMsg">Watch an ad to unlock 3 signals first.</div>
+      </div>
+
+      <button class="ad-btn" id="adActionBtn" type="button">📺 WATCH AD TO UNLOCK 3 SIGNALS</button>
+    </div>
+
+    <!-- Rules & Warnings -->
+    <div class="card">
+      <div class="rules-title">⚠️ MANDATORY BOT RULES &amp; WARNINGS</div>
+      <div class="rule-item"><strong>• Last Purple Before Blues:</strong> Wait for the last purple before blues, enter it, then tap START to begin the countdown.</div>
+      <div class="rule-item"><strong>• 3 Signals Per Ad:</strong> Watch 1 ad to unlock 3 signals; watch another ad before the 4th signal or next cycle (or use $1/wk VIP).</div>
+      <div class="rule-item"><strong>• 45s–60s Flash Window:</strong> Flashing starts from 45s to 60s — <em>SAFE BOARD? ENTER 2.00X (2.00X+ AT OWN RISK)</em>.</div>
+      <div class="rule-item"><strong>• 15-Min Cooldown:</strong> After every signal, a 15-minute cooldown runs to avoid risky rounds.</div>
+      <div class="rule-item"><strong>• Board &amp; Accuracy Warning:</strong> Check that the board looks clean first. Signals are not 100% accurate — never bet money you cannot afford to lose.</div>
     </div>
   </div>
 
   <script>
     (function () {
       const SMARTLINK_URL = "https://araplhn.org/4/6acd252852a44e0fdbd93650012b304f";
-      const roundPattern = document.getElementById("roundPattern");
-      const genBtn = document.getElementById("genBtn");
-      const smartlinkBtn = document.getElementById("smartlinkBtn");
-      const signalTag = document.getElementById("signalTag");
-      const signalOdd = document.getElementById("signalOdd");
-      const signalNote = document.getElementById("signalNote");
-      const historyList = document.getElementById("historyList");
+      const SIGNALS_PER_AD = 3;
+      const COOLDOWN_SEC = 15 * 60; // 15 minutes
 
-      let history = [];
+      const signalsLeftText = document.getElementById("signalsLeftText");
+      const vipBtn = document.getElementById("vipBtn");
+      const purpleInput = document.getElementById("purpleInput");
+      const startBtn = document.getElementById("startBtn");
+      const timerBox = document.getElementById("timerBox");
+      const trackingLabel = document.getElementById("trackingLabel");
+      const secDisplay = document.getElementById("secDisplay");
+      const windowMsg = document.getElementById("windowMsg");
+      const adActionBtn = document.getElementById("adActionBtn");
 
-      function generatePurpleBeforeBlue(mode) {
-        const r = Math.random();
-        if (mode === "blue_streak") {
-          return {
-            type: "PURPLE",
-            odd: (2.10 + Math.random() * 4.50).toFixed(2) + "x",
-            note: "Purple-before-blue setup: watch purple entry first."
-          };
+      let signalsLeft = 0;
+      let isVip = false;
+      let activePurple = null;
+      let cycleSec = 0;
+      let countdownInterval = null;
+      let signalTriggeredInRun = false;
+      let cooldownRemainingSec = 0;
+
+      function refreshStatusUI() {
+        if (isVip) {
+          signalsLeftText.textContent = "UNLIMITED (VIP)";
+          vipBtn.textContent = "VIP $1/WK: ON";
+          adActionBtn.textContent = "⚡ VIP ACTIVE — OPEN SMARTLINK (OPTIONAL)";
+        } else {
+          signalsLeftText.textContent = signalsLeft + " / " + SIGNALS_PER_AD;
+          vipBtn.textContent = "VIP $1/WK: OFF";
+          if (signalsLeft <= 0) {
+            adActionBtn.textContent = "📺 WATCH AD TO UNLOCK 3 SIGNALS";
+          } else {
+            adActionBtn.textContent = "📺 AD UNLOCKED (" + signalsLeft + " SIGNALS LEFT)";
+          }
         }
-        if (mode === "purple_active" && r > 0.62) {
-          return {
-            type: "BLUE",
-            odd: (1.30 + Math.random() * 0.65).toFixed(2) + "x",
-            note: "Blue continuation after purple reference."
-          };
-        }
-        if (r < 0.7) {
-          return {
-            type: "PURPLE",
-            odd: (2.00 + Math.random() * 4.10).toFixed(2) + "x",
-            note: "Purple-before-blue priority signal."
-          };
-        }
-        return {
-          type: "BLUE",
-          odd: (1.25 + Math.random() * 0.70).toFixed(2) + "x",
-          note: "Blue signal after purple check."
-        };
       }
 
-      function renderHistory() {
-        historyList.innerHTML = "";
-        history.slice(0, 6).forEach((entry) => {
-          const item = document.createElement("div");
-          item.className = "history-item";
-          const badgeClass = entry.type === "PURPLE" ? "badge-purple" : "badge-blue";
-          item.innerHTML =
-            "<span><strong>" + entry.odd + "</strong> · " + entry.time + "</span>" +
-            '<span class="' + badgeClass + '">' + entry.type + "</span>";
-          historyList.appendChild(item);
-        });
+      function openAd() {
+        try {
+          window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
+        } catch (e) {}
       }
 
-      genBtn.addEventListener("click", function () {
-        const next = generatePurpleBeforeBlue(roundPattern.value);
-        signalTag.textContent = next.type + " SIGNAL";
-        signalOdd.textContent = next.odd;
-        signalNote.textContent = next.note;
-
-        history.unshift({
-          type: next.type,
-          odd: next.odd,
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        });
-        renderHistory();
+      vipBtn.addEventListener("click", function () {
+        isVip = !isVip;
+        if (isVip) {
+          cooldownRemainingSec = 0;
+          windowMsg.textContent = "VIP $1/wk active. Enter last purple before blues and tap START.";
+        }
+        refreshStatusUI();
       });
 
-      smartlinkBtn.addEventListener("click", function () {
-        window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
+      adActionBtn.addEventListener("click", function () {
+        openAd();
+        if (!isVip && signalsLeft === 0) {
+          signalsLeft = SIGNALS_PER_AD;
+          windowMsg.textContent = "Ad watched! 3 signals unlocked. Enter last purple before blues.";
+          refreshStatusUI();
+        }
       });
+
+      function formatCooldown(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return m + "m " + String(s).padStart(2, "0") + "s";
+      }
+
+      startBtn.addEventListener("click", function () {
+        if (cooldownRemainingSec > 0 && !isVip) {
+          timerBox.classList.remove("flash-window");
+          trackingLabel.textContent = "15-MINUTE COOLDOWN ACTIVE";
+          secDisplay.textContent = formatCooldown(cooldownRemainingSec);
+          windowMsg.textContent = "Cooldown active after last signal to avoid risky rounds.";
+          return;
+        }
+
+        if (!isVip && signalsLeft <= 0) {
+          openAd();
+          timerBox.classList.remove("flash-window");
+          trackingLabel.textContent = "AD REQUIRED";
+          secDisplay.textContent = "LOCKED";
+          windowMsg.textContent = "Watch an ad first to unlock 3 signals (or toggle VIP $1/wk).";
+          refreshStatusUI();
+          return;
+        }
+
+        const val = parseFloat(purpleInput.value);
+        if (isNaN(val) || val < 2.0) {
+          windowMsg.textContent = "Enter the last purple (2.00x+) before blues first.";
+          return;
+        }
+
+        activePurple = val.toFixed(2);
+        cycleSec = 0;
+        signalTriggeredInRun = false;
+
+        if (!isVip) {
+          signalsLeft = Math.max(0, signalsLeft - 1);
+          refreshStatusUI();
+        }
+
+        clearInterval(countdownInterval);
+        countdownInterval = setInterval(tickRound, 1000);
+        tickRound();
+      });
+
+      function tickRound() {
+        cycleSec += 1;
+        trackingLabel.textContent = "TRACKING AFTER " + activePurple + "x PURPLE";
+        secDisplay.textContent = cycleSec + "s";
+
+        if (cycleSec >= 45 && cycleSec <= 60) {
+          timerBox.classList.add("flash-window");
+          windowMsg.textContent = "SAFE BOARD? ENTER 2.00X (2.00X+ AT OWN RISK)";
+          if (!signalTriggeredInRun) {
+            signalTriggeredInRun = true;
+            if (!isVip) {
+              cooldownRemainingSec = COOLDOWN_SEC;
+            }
+          }
+        } else if (cycleSec < 45) {
+          timerBox.classList.remove("flash-window");
+          windowMsg.textContent = "Scanning cycle... Wait for 45s–60s flash window.";
+        } else {
+          // Past 60s window
+          timerBox.classList.remove("flash-window");
+          clearInterval(countdownInterval);
+          if (!isVip && cooldownRemainingSec > 0) {
+            trackingLabel.textContent = "SIGNAL DONE — 15m COOLDOWN";
+            secDisplay.textContent = formatCooldown(cooldownRemainingSec);
+            if (signalsLeft === 0) {
+              windowMsg.textContent = "3 signals used. Watch an ad for next cycle + 15m cooldown.";
+            } else {
+              windowMsg.textContent = "15-min cooldown active before next signal.";
+            }
+          } else {
+            trackingLabel.textContent = "CYCLE COMPLETE";
+            secDisplay.textContent = "60s";
+            windowMsg.textContent = "Ready for next purple-before-blue setup.";
+          }
+        }
+      }
+
+      // Background tick for 15-minute cooldown display
+      setInterval(function () {
+        if (cooldownRemainingSec > 0 && !isVip) {
+          cooldownRemainingSec -= 1;
+          if (cycleSec > 60 || cycleSec === 0) {
+            trackingLabel.textContent = "15-MINUTE COOLDOWN ACTIVE";
+            secDisplay.textContent = formatCooldown(cooldownRemainingSec);
+          }
+        }
+      }, 1000);
+
+      refreshStatusUI();
     })();
   </script>
 </body>
 </html>
-
