@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.00x Neon Green Signal Bot</title>
+  <style>
+    :root {
+      --neon: #39ff14;
+      --neon-dim: rgba(57, 255, 20, 0.15);
+      --neon-glow: 0 0 12px rgba(57, 255, 20, 0.7), 0 0 24px rgba(57, 255, 20, 0.35);
+      --bg: #050805;
+      --card: #0a120a;
+      --border: #1a3a1a;
+      --text: #e6ffe6;
+      --muted: #8ab88a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container { width: 100%; max-width: 440px; }
+
+    /* Neon Header */
+    .header {
+      text-align: center;
+      padding: 14px;
+      border: 1px solid var(--neon);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: var(--neon-glow);
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: 20px;
+      color: var(--neon);
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.8);
+      letter-spacing: 1px;
+    }
+    .header p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Access / Ad Gate Bar */
+    .access-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      background: var(--neon-dim);
+      color: var(--neon);
+      border: 1px solid var(--neon);
+    }
+    .vip-btn {
+      background: transparent;
+      border: 1px solid #ffd700;
+      color: #ffd700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vip-btn.active { background: #ffd700; color: #000; }
+
+    /* Main Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Input Section */
+    label { display: block; font-size: 12px; color: var(--neon); margin-bottom: 6px; font-weight: 600; }
+    .input-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    input {
+      flex: 1;
+      background: #030603;
+      border: 1px solid var(--neon);
+      color: var(--neon);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+    }
+    input::placeholder { color: #3d663d; font-weight: 400; font-size: 13px; }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-neon {
+      background: var(--neon);
+      color: #021202;
+      padding: 12px 16px;
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+    }
+    .btn-neon:disabled {
+      background: #1a2e1a;
+      color: #4a6b4a;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .btn-full { width: 100%; padding: 14px; font-size: 14px; margin-top: 8px; }
+
+    /* Timer & Signal Display */
+    .display-box {
+      background: #030603;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .timer-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .timer-val {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--neon);
+      margin: 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .signal-msg {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    /* Flashing 45s - 60s Alert */
+    @keyframes neonFlash {
+      0%, 100% {
+        background: rgba(57, 255, 20, 0.22);
+        border: 1px solid var(--neon);
+        color: var(--neon);
+        box-shadow: var(--neon-glow);
+      }
+      50% {
+        background: #030603;
+        border: 1px solid #145208;
+        color: #ffffff;
+        box-shadow: none;
+      }
+    }
+    .flashing-signal {
+      animation: neonFlash 0.75s infinite;
+    }
+
+    /* Cooldown Banner */
+    .cooldown-box {
+      background: rgba(255, 165, 0, 0.1);
+      border: 1px solid #ff9800;
+      color: #ffb74d;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* Rules Box */
+    .rules-card h2 {
+      font-size: 14px;
+      color: var(--neon);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .rules-list { list-style: none; font-size: 12px; color: var(--text); line-height: 1.5; }
+    .rules-list li {
+      padding: 6px 0 6px 18px;
+      position: relative;
+      border-bottom: 1px solid #112211;
+    }
+    .rules-list li:last-child { border-bottom: none; }
+    .rules-list li::before {
+      content: "⚡";
+      position: absolute;
+      left: 0;
+      color: var(--neon);
+    }
+
+    /* Ad Modal Simulation */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 99;
+    }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--neon);
+      box-shadow: var(--neon-glow);
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-box h3 { color: var(--neon); margin-bottom: 8px; }
+    .modal-box p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <h1>⚡ 2.00x NEON SIGNAL BOT</h1>
+      <p>Low-Risk 2.00x Timing & Discipline Engine</p>
+    </div>
+
+    <!-- ACCESS & CREDITS BAR -->
+    <div class="access-bar">
+      <div>
+        Signals Left: <span class="badge" id="credits-badge">0 / 3</span>
+      </div>
+      <button class="vip-btn" id="vip-toggle" onclick="toggleVIP()">VIP $1/WK: OFF</button>
+    </div>
+
+    <!-- MAIN BOT INTERFACE -->
+    <div class="card">
+      <div class="cooldown-box" id="cooldown-box">
+        ⏳ 15-MIN COOLDOWN ACTIVE: <span id="cooldown-timer">15:00</span>
+      </div>
+
+      <label for="purple-input">ENTER LAST PURPLE (2.00x–9.99x) BEFORE BLUES:</label>
+      <div class="input-row">
+        <input type="number" step="0.01" min="2.00" max="9.99" id="purple-input" placeholder="e.g. 2.45 or 3.10" />
+        <button class="btn-neon" id="start-btn" onclick="startCountdown()">START</button>
+      </div>
+
+      <!-- COUNTDOWN & FLASHING SIGNAL -->
+      <div class="display-box">
+        <div class="timer-label" id="phase-label">BOT STANDBY</div>
+        <div class="timer-val" id="timer-display">00s</div>
+        <div class="signal-msg" id="signal-msg">
+          Wait for the last Purple before a Blue, enter it above, then press START.
+        </div>
+      </div>
+
+      <!-- WATCH AD TO UNLOCK 3 SIGNALS -->
+      <button class="btn-neon btn-full" id="watch-ad-btn" onclick="openAdModal()">
+        🎬 WATCH AD TO UNLOCK 3 FREE SIGNALS
+      </button>
+    </div>
+
+    <!-- BOT RULES & PLAYER WARNINGS -->
+    <div class="card rules-card">
+      <h2>⚠️ Mandatory Bot Rules & Warnings</h2>
+      <ul class="rules-list">
+        <li><strong>How to Trigger:</strong> Wait for the <strong>last Purple (2.00x–9.99x) right before a Blue (&lt;2.00x)</strong> appears, enter that Purple odd above, and start the countdown.</li>
+        <li><strong>Low-Odds Strategy:</strong> This bot targets <strong>2.00x only</strong> to keep risk low and reduce heavy losses.</li>
+        <li><strong>Check the Board First:</strong> Always look at the Aviator history board—only enter if the board looks clean and stable (avoid long red/blue crash streaks).</li>
+        <li><strong>15-Minute Cooldown:</strong> After every signal completes, the bot locks for <strong>15 minutes</strong> to prevent chasing risky rounds.</li>
+        <li><strong>No 100% Guarantee:</strong> This bot does <strong>not</strong> produce 100% accurate signals. Aviator uses a Provably Fair RNG system—never bet money you cannot afford to lose.</li>
+        <li><strong>Stop-Loss Rule:</strong> If 2 signals miss in a day, close the game and return tomorrow.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- AD UNLOCK MODAL -->
+  <div class="modal-overlay" id="ad-modal">
+    <div class="modal-box">
+      <h3>🎬 Sponsored Ad</h3>
+      <p id="ad-status-text">Watching short ad... Unlocking 3 signals in <strong id="ad-countdown">5</strong>s</p>
+      <button class="btn-neon btn-full" id="claim-ad-btn" onclick="claimAdCredits()" disabled>
+        PLEASE WAIT...
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes
+    let credits = parseInt(localStorage.getItem('neon_credits') || '0', 10);
+    let isVIP = localStorage.getItem('neon_vip') === 'true';
+    let cooldownEnd = parseInt(localStorage.getItem('neon_cooldown_end') || '0', 10);
+
+    let activeInterval = null;
+    let secondsElapsed = 0;
+
+    function updateUI() {
+      const creditsBadge = document.getElementById('credits-badge');
+      const watchAdBtn = document.getElementById('watch-ad-btn');
+      const vipBtn = document.getElementById('vip-toggle');
+
+      if (isVIP) {
+        creditsBadge.textContent = 'UNLIMITED (VIP)';
+        vipBtn.textContent = 'VIP $1/WK: ACTIVE';
+        vipBtn.classList.add('active');
+        watchAdBtn.style.display = 'none';
+      } else {
+        creditsBadge.textContent = `${credits} / 3`;
+        vipBtn.textContent = 'VIP $1/WK: OFF';
+        vipBtn.classList.remove('active');
+        watchAdBtn.style.display = 'block';
+        watchAdBtn.textContent = credits > 0
+          ? `🎬 AD UNLOCKED (${credits} SIGNALS LEFT)`
+          : '🎬 WATCH AD TO UNLOCK 3 SIGNALS';
+      }
+    }
+
+    // Cooldown Checker
+    setInterval(() => {
+      const now = Date.now();
+      const cdBox = document.getElementById('cooldown-box');
+      const cdTimer = document.getElementById('cooldown-timer');
+      const startBtn = document.getElementById('start-btn');
+
+      if (cooldownEnd > now) {
+        const rem = Math.ceil((cooldownEnd - now) / 1000);
+        const mins = String(Math.floor(rem / 60)).padStart(2, '0');
+        const secs = String(rem % 60).padStart(2, '0');
+        cdBox.style.display = 'block';
+        cdTimer.textContent = `${mins}:${secs}`;
+        startBtn.disabled = true;
+      } else {
+        cdBox.style.display = 'none';
+        if (!activeInterval) startBtn.disabled = false;
+      }
+    }, 1000);
+
+    // Watch Ad Flow (Unlocks 3 Signals; 4th Signal requires watching again)
+    function openAdModal() {
+      if (credits > 0) {
+        alert(`You still have ${credits} signal(s) left! Use them first before watching the next ad.`);
+        return;
+      }
+      const modal = document.getElementById('ad-modal');
+      const claimBtn = document.getElementById('claim-ad-btn');
+      const countEl = document.getElementById('ad-countdown');
+
+      modal.style.display = 'flex';
+      claimBtn.disabled = true;
+      claimBtn.textContent = 'PLEASE WAIT...';
+
+      let adSec = 5;
+      countEl.textContent = adSec;
+
+      const adTimer = setInterval(() => {
+        adSec--;
+        countEl.textContent = adSec;
+        if (adSec <= 0) {
+          clearInterval(adTimer);
+          claimBtn.disabled = false;
+          claimBtn.textContent = '✅ CLAIM 3 FREE SIGNALS';
+        }
+      }, 1000);
+    }
+
+    function claimAdCredits() {
+      credits = 3;
+      localStorage.setItem('neon_credits', credits);
+      document.getElementById('ad-modal').style.display = 'none';
+      updateUI();
+    }
+
+    // VIP $1/Week Toggle (For testing or linking to EcoCash/Paynow/Crypto)
+    function toggleVIP() {
+      isVIP = !isVIP;
+      localStorage.setItem('neon_vip', isVIP);
+      updateUI();
+    }
+
+    // Start 60-Second Countdown after Purple-before-Blue entry
+    function startCountdown() {
+      if (Date.now() < cooldownEnd) return;
+
+      if (!isVIP && credits <= 0) {
+        alert('0 signals left! Watch 1 short ad to unlock 3 signals, or activate $1/week VIP.');
+        openAdModal();
+        return;
+      }
+
+      const val = parseFloat(document.getElementById('purple-input').value);
+      if (isNaN(val) || val < 2.00 || val >= 10.00) {
+        alert('Please enter a valid Purple multiplier (between 2.00x and 9.99x) that appeared right before a Blue.');
+        return;
+      }
+
+      // Deduct 1 signal credit
+      if (!isVIP) {
+        credits -= 1;
+        localStorage.setItem('neon_credits', credits);
+        updateUI();
+      }
+
+      secondsElapsed = 0;
+      const startBtn = document.getElementById('start-btn');
+      const phaseLabel = document.getElementById('phase-label');
+      const timerDisplay = document.getElementById('timer-display');
+      const signalMsg = document.getElementById('signal-msg');
+
+      startBtn.disabled = true;
+      signalMsg.classList.remove('flashing-signal');
+      phaseLabel.textContent = `TRACKING AFTER ${val.toFixed(2)}x PURPLE...`;
+      signalMsg.textContent = 'Scanning cycle... Wait for the 45s–60s flash window.';
+
+      activeInterval = setInterval(() => {
+        secondsElapsed++;
+        timerDisplay.textContent = `${String(secondsElapsed).padStart(2, '0')}s`;
+
+        // 45s to 60s Flashing Signal Window
+        if (secondsElapsed >= 45 && secondsElapsed <= 60) {
+          phaseLabel.textContent = '⚡ ACTIVE SIGNAL WINDOW (45s–60s) ⚡';
+          signalMsg.textContent = 'BOARD SAFE? ENTER 2.00x (2.00x+ AT OWN RISK)';
+          signalMsg.classList.add('flashing-signal');
+        }
+
+        // End of 60s Window -> Trigger 15-Minute Cooldown
+        if (secondsElapsed > 60) {
+          clearInterval(activeInterval);
+          activeInterval = null;
+          signalMsg.classList.remove('flashing-signal');
+          phaseLabel.textContent = 'WINDOW CLOSED — COOLDOWN STARTED';
+          timerDisplay.textContent = 'DONE';
+          signalMsg.textContent = 'Signal cycle complete. 15-minute cooldown active to protect your bankroll.';
+          document.getElementById('purple-input').value = '';
+
+          cooldownEnd = Date.now() + COOLDOWN_MS;
+          localStorage.setItem('neon_cooldown_end', cooldownEnd);
+        }
+      }, 1000);
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
