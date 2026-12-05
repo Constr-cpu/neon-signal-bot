@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON SIGNAL BOT // AVIATOR</title>
+
+  <!-- Adsterra Social Bar -->
+  <script data-cfasync="false" src="https://bauval.org/14/a1f0ff355d2530a7922fc0c0c0e3f116"></script>
+
+  <!-- Adsterra Popunder -->
+  <script data-cfasync="false" src="https://abscloud.org/1/aa9d3bb4678b3b7a6b351aa0ecfe13ba"></script>
+
+  <style>
+    :root {
+      --bg: #070913;
+      --panel: #0e1326;
+      --panel-2: #151c38;
+      --neon-cyan: #00f5ff;
+      --neon-purple: #b84dff;
+      --neon-blue: #3b82f6;
+      --neon-green: #10b981;
+      --neon-red: #ef4444;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --border: rgba(0, 245, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(184, 77, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(0, 245, 255, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 12px rgba(0, 245, 255, 0.45);
+    }
+
+    .admin-btn {
+      background: rgba(184, 77, 255, 0.14);
+      border: 1px solid rgba(184, 77, 255, 0.5);
+      color: #f3e8ff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-btn:hover {
+      background: rgba(184, 77, 255, 0.28);
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--neon-cyan);
+    }
+
+    p.sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 9, 19, 0.85);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--neon-cyan);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+      color: #041018;
+    }
+
+    .btn-purple {
+      background: linear-gradient(90deg, var(--neon-purple), #7c3aed);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      width: auto;
+      margin-top: 0;
+    }
+
+    .btn-approve {
+      background: rgba(16, 185, 129, 0.2);
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      width: auto;
+      margin-top: 0;
+    }
+
+    .status-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
+    .status-approved {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    .status-blocked {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(7, 9, 19, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .signal-box {
+      background: rgba(7, 9, 19, 0.8);
+      border: 1px solid rgba(184, 77, 255, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .signal-multiplier {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--neon-purple);
+      text-shadow: 0 0 16px rgba(184, 77, 255, 0.55);
+      margin: 6px 0;
+    }
+
+    .signal-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .history-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 9, 19, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+
+    .badge-purple {
+      color: #e9d5ff;
+      background: rgba(184, 77, 255, 0.22);
+      border: 1px solid rgba(184, 77, 255, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-blue {
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(7, 9, 19, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .small-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar with Admin Trigger -->
+    <div class="topbar">
+      <div class="brand">NEON SIGNAL BOT</div>
+      <button class="admin-btn" id="openAdminBtn" type="button">ADMIN</button>
+    </div>
+
+    <!-- Admin Login / Admin Panel -->
+    <section class="card hidden" id="adminSection">
+      <h2>Admin Control Panel</h2>
+      <p class="sub">Manage user approvals, block resellers/devices, and inspect ad/cooldown status.</p>
+
+      <div id="adminLoginBox">
+        <label for="adminPassInput">Admin Password</label>
+        <input type="password" id="adminPassInput" placeholder="Enter admin password" />
+        <button class="btn btn-purple" id="adminLoginBtn" type="button">Unlock Admin Panel</button>
+      </div>
+
+      <div id="adminDashboardBox" class="hidden">
+        <div class="status-banner status-approved">Admin authenticated. Reseller & access controls active.</div>
+
+        <label for="masterCodeInput">Optional Master Access Key (leave blank for open approval queue)</label>
+        <input type="text" id="masterCodeInput" placeholder="e.g. NEON-VIP-2026" />
+        <button class="btn btn-primary" id="saveMasterKeyBtn" type="button">Save Access Key</button>
+
+        <h2 style="margin-top: 16px;">Registered Users</h2>
+        <div id="adminUsersList"></div>
+
+        <button class="btn btn-ghost" id="closeAdminBtn" type="button">Close Admin Panel</button>
+      </div>
+    </section>
+
+    <!-- Registration / Approval Gate -->
+    <section class="card" id="authSection">
+      <h2>Member Registration & Approval</h2>
+      <p class="sub">Register your account to request access. Unauthorized resellers or blocked accounts cannot generate signals.</p>
+
+      <div id="authNotice" class="status-banner status-pending hidden"></div>
+
+      <form id="registerForm">
+        <label for="regName">Full Name or Handle</label>
+        <input type="text" id="regName" required placeholder="e.g. Tinashe_M" />
+
+        <label for="regContact">Phone / WhatsApp / Telegram</label>
+        <input type="text" id="regContact" required placeholder="e.g. +263 77..." />
+
+        <label for="regAccessCode">Access Code (if provided by Admin)</label>
+        <input type="text" id="regAccessCode" placeholder="Optional unless Admin set a key" />
+
+        <button class="btn btn-primary" type="submit">Submit Registration</button>
+      </form>
+    </section>
+
+    <!-- Main Signal Bot Interface -->
+    <section class="card hidden" id="botSection">
+      <div class="status-banner status-approved" id="activeUserBanner">Approved Member Active</div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="signalsLeftStat">3 / 3</div>
+          <div class="stat-lbl">Signals Before Ad</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="cooldownStat">Ready</div>
+          <div class="stat-lbl">15m Ad Cooldown</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="modeStat">PURPLE → BLUE</div>
+          <div class="stat-lbl">Signal Logic</div>
+        </div>
+      </div>
+
+      <label for="recentRoundsSelect">Recent Round Context (Purple-Before-Blue Logic)</label>
+      <select id="recentRoundsSelect">
+        <option value="blue_streak">Recent Blue Streak (High Purple Setup)</option>
+        <option value="purple_seen">Purple Recently Seen (Next Target Window)</option>
+        <option value="mixed_flow">Mixed Rounds (Standard Purple-Before-Blue)</option>
+      </select>
+
+      <button class="btn btn-primary" id="generateSignalBtn" type="button">Generate Next Signal</button>
+      <button class="btn btn-ghost" id="watchAdBtn" type="button">Open Ad Link (Smartlink)</button>
+
+      <div class="signal-box" id="signalOutputBox">
+        <div class="signal-meta" id="signalStageLabel">AWAITING SIGNAL</div>
+        <div class="signal-multiplier" id="signalValue">--.--x</div>
+        <div class="signal-meta" id="signalAdviceLabel">Purple-before-blue sequence ready. 3 signals per ad cycle.</div>
+      </div>
+
+      <div class="history-list" id="signalHistoryList"></div>
+
+      <p class="small-note">
+        Rules active: Up to 3 signals per ad cycle; Smartlink/Popunder triggers at most once per 15-minute cooldown window.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // Adsterra Integration (Smartlink + Social Bar + Popunder)
+      const SMARTLINK_URL = "https://araplhn.org/4/6acd252852a44e0fdbd93650012b304f";
+      const ADMIN_PASSWORD = "Gemini01";
+
+      // Monetization & Signal Rules
+      const SIGNALS_PER_AD = 3;
+      const COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes
+
+      // Storage Keys
+      const STORAGE_KEYS = {
+        USERS: "neon_bot_users_v1",
+        CURRENT_USER_ID: "neon_bot_current_user_v1",
+        MASTER_KEY: "neon_bot_master_key_v1",
+        AD_STATE: "neon_bot_ad_state_v1",
+        HISTORY: "neon_bot_history_v1"
+      };
+
+      // DOM References
+      const openAdminBtn = document.getElementById("openAdminBtn");
+      const adminSection = document.getElementById("adminSection");
+      const adminLoginBox = document.getElementById("adminLoginBox");
+      const adminDashboardBox = document.getElementById("adminDashboardBox");
+      const adminPassInput = document.getElementById("adminPassInput");
+      const adminLoginBtn = document.getElementById("adminLoginBtn");
+      const closeAdminBtn = document.getElementById("closeAdminBtn");
+      const masterCodeInput = document.getElementById("masterCodeInput");
+      const saveMasterKeyBtn = document.getElementById("saveMasterKeyBtn");
+      const adminUsersList = document.getElementById("adminUsersList");
+
+      const authSection = document.getElementById("authSection");
+      const authNotice = document.getElementById("authNotice");
+      const registerForm = document.getElementById("registerForm");
+      const regName = document.getElementById("regName");
+      const regContact = document.getElementById("regContact");
+      const regAccessCode = document.getElementById("regAccessCode");
+
+      const botSection = document.getElementById("botSection");
+      const activeUserBanner = document.getElementById("activeUserBanner");
+      const signalsLeftStat = document.getElementById("signalsLeftStat");
+      const cooldownStat = document.getElementById("cooldownStat");
+      const recentRoundsSelect = document.getElementById("recentRoundsSelect");
+      const generateSignalBtn = document.getElementById("generateSignalBtn");
+      const watchAdBtn = document.getElementById("watchAdBtn");
+      const signalStageLabel = document.getElementById("signalStageLabel");
+      const signalValue = document.getElementById("signalValue");
+      const signalAdviceLabel = document.getElementById("signalAdviceLabel");
+      const signalHistoryList = document.getElementById("signalHistoryList");
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+
+      function getDeviceFingerprint() {
+        const parts = [
+          navigator.platform || "",
+          navigator.language || "",
+          screen.width + "x" + screen.height,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+        ];
+        let hash = 0;
+        const str = parts.join("|");
+        for (let i = 0; i < str.length; i++) {
+          hash = ((hash << 5) - hash) + str.charCodeAt(i);
+          hash |= 0;
+        }
+        return "DEV-" + Math.abs(hash).toString(36).toUpperCase();
+      }
+
+      const deviceId = getDeviceFingerprint();
+
+      function getAdState() {
+        return loadJSON(STORAGE_KEYS.AD_STATE, {
+          signalsInCycle: 0,
+          lastAdPopupAt: 0
+        });
+      }
+
+      function setAdState(nextState) {
+        saveJSON(STORAGE_KEYS.AD_STATE, nextState);
+      }
+
+      function isCooldownActive(adState) {
+        if (!adState.lastAdPopupAt) return false;
+        return (Date.now() - adState.lastAdPopupAt) < COOLDOWN_MS;
+      }
+
+      function getRemainingCooldownMs(adState) {
+        if (!isCooldownActive(adState)) return 0;
+        return Math.max(0, COOLDOWN_MS - (Date.now() - adState.lastAdPopupAt));
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.ceil(ms / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return mins + ":" + String(secs).padStart(2, "0");
+      }
+
+      function triggerSmartlinkAndCooldown(reasonText) {
+        const adState = getAdState();
+        if (isCooldownActive(adState)) {
+          return false;
+        }
+
+        // Record 1 pop-up/ad trigger for the 15-minute cooldown window
+        adState.lastAdPopupAt = Date.now();
+        adState.signalsInCycle = 0;
+        setAdState(adState);
+
+        try {
+          window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
+        } catch (e) {
+          // Fallback if popup blocked
+        }
+
+        if (reasonText) {
+          signalAdviceLabel.textContent = reasonText;
+        }
+        updateStatsUI();
+        return true;
+      }
+
+      // Purple-before-blue signal generator
+      function computePurpleBeforeBlueSignal(contextMode, cycleIndex) {
+        const roll = Math.random();
+
+        // Purple-before-blue logic prioritizes Purple setup first before Blue continuation
+        if (contextMode === "blue_streak") {
+          const mult = (2.15 + Math.random() * 4.65).toFixed(2);
+          return {
+            tier: "PURPLE",
+            multiplier: mult + "x",
+            note: "Purple setup detected after blue streak — target purple zone first."
+          };
+        }
+
+        if (contextMode === "purple_seen") {
+          if (cycleIndex === 2 && roll > 0.45) {
+            const mult = (1.35 + Math.random() * 0.60).toFixed(2);
+            return {
+              tier: "BLUE",
+              multiplier: mult + "x",
+              note: "Post-purple blue window — keep targets tight."
+            };
+          }
+          const mult = (2.05 + Math.random() * 3.90).toFixed(2);
+          return {
+            tier: "PURPLE",
+            multiplier: mult + "x",
+            note: "Purple-before-blue active — watch entry closely."
+          };
+        }
+
+        // Mixed flow default: leans purple early in cycle, blue only after purple phase
+        if (roll < 0.68) {
+          const mult = (2.00 + Math.random() * 4.20).toFixed(2);
+          return {
+            tier: "PURPLE",
+            multiplier: mult + "x",
+            note: "Purple-before-blue signal — purple phase prioritized."
+          };
+        } else {
+          const mult = (1.25 + Math.random() * 0.70).toFixed(2);
+          return {
+            tier: "BLUE",
+            multiplier: mult + "x",
+            note: "Blue follow-up signal after purple reference."
+          };
+        }
+      }
+
+      function renderHistory() {
+        const history = loadJSON(STORAGE_KEYS.HISTORY, []);
+        signalHistoryList.innerHTML = "";
+        history.slice(0, 6).forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-item";
+          const badgeClass = item.tier === "PURPLE" ? "badge-purple" : "badge-blue";
+          row.innerHTML =
+            "<span><strong>" + item.multiplier + "</strong> · " + item.time + "</span>" +
+            '<span class="' + badgeClass + '">' + item.tier + "</span>";
+          signalHistoryList.appendChild(row);
+        });
+      }
+
+      function updateStatsUI() {
+        const adState = getAdState();
+        const remainingInCycle = Math.max(0, SIGNALS_PER_AD - (adState.signalsInCycle || 0));
+        signalsLeftStat.textContent = remainingInCycle + " / " + SIGNALS_PER_AD;
+
+        const remMs = getRemainingCooldownMs(adState);
+        if (remMs > 0) {
+          cooldownStat.textContent = formatDuration(remMs);
+        } else {
+          cooldownStat.textContent = "Ready";
+        }
+      }
+
+      function getCurrentUser() {
+        const users = loadJSON(STORAGE_KEYS.USERS, []);
+        const currentId = localStorage.getItem(STORAGE_KEYS.CURRENT_USER_ID);
+        let user = users.find((u) => u.id === currentId);
+        if (!user) {
+          user = users.find((u) => u.deviceId === deviceId);
+        }
+        return user || null;
+      }
+
+      function syncAccessView() {
+        const user = getCurrentUser();
+
+        if (!user) {
+          authSection.classList.remove("hidden");
+          botSection.classList.add("hidden");
+          authNotice.classList.add("hidden");
+          return;
+        }
+
+        if (user.status === "blocked") {
+          authSection.classList.remove("hidden");
+          botSection.classList.add("hidden");
+          authNotice.className = "status-banner status-blocked";
+          authNotice.textContent = "Access blocked by Admin (possible unauthorized reseller/device flag).";
+          authNotice.classList.remove("hidden");
+          return;
+        }
+
+        if (user.status === "pending") {
+          authSection.classList.remove("hidden");
+          botSection.classList.add("hidden");
+          authNotice.className = "status-banner status-pending";
+          authNotice.textContent = "Registration pending Admin approval (" + user.name + " · " + deviceId + ").";
+          authNotice.classList.remove("hidden");
+          return;
+        }
+
+        // Approved user
+        authSection.classList.add("hidden");
+        botSection.classList.remove("hidden");
+        activeUserBanner.textContent = "Approved: " + user.name + " (" + deviceId + ")";
+        updateStatsUI();
+        renderHistory();
+      }
+
+      // Registration Handler
+      registerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = regName.value.trim();
+        const contact = regContact.value.trim();
+        const enteredCode = regAccessCode.value.trim();
+        const masterKey = (localStorage.getItem(STORAGE_KEYS.MASTER_KEY) || "").trim();
+
+        if (!name || !contact) return;
+
+        const users = loadJSON(STORAGE_KEYS.USERS, []);
+        const existingIndex = users.findIndex((u) => u.deviceId === deviceId || u.contact === contact);
+
+        // If a master key is configured, require matching key for instant approval; otherwise queue for admin approval
+        let status = "pending";
+        if (masterKey) {
+          status = (enteredCode === masterKey) ? "approved" : "pending";
+        } else {
+          status = "pending";
+        }
+
+        const userRecord = {
+          id: existingIndex >= 0 ? users[existingIndex].id : "USR-" + Date.now().toString(36).toUpperCase(),
+          name: name,
+          contact: contact,
+          deviceId: deviceId,
+          status: existingIndex >= 0 && users[existingIndex].status === "blocked" ? "blocked" : status,
+          updatedAt: new Date().toLocaleString()
+        };
+
+        if (existingIndex >= 0) {
+          users[existingIndex] = userRecord;
+        } else {
+          users.push(userRecord);
+        }
+
+        saveJSON(STORAGE_KEYS.USERS, users);
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER_ID, userRecord.id);
+        registerForm.reset();
+        syncAccessView();
+      });
+
+      // Signal Generation Handler (3 signals per ad cycle + 1 pop-up per 15-min cooldown)
+      generateSignalBtn.addEventListener("click", function () {
+        const user = getCurrentUser();
+        if (!user || user.status !== "approved") {
+          syncAccessView();
+          return;
+        }
+
+        const adState = getAdState();
+
+        // Check if 3 signals have already been used in the current ad cycle
+        if (adState.signalsInCycle >= SIGNALS_PER_AD) {
+          if (isCooldownActive(adState)) {
+            const rem = formatDuration(getRemainingCooldownMs(adState));
+            signalStageLabel.textContent = "COOLDOWN ACTIVE";
+            signalValue.textContent = rem;
+            signalAdviceLabel.textContent = "3/3 signals used. Ad cooldown is active (max 1 pop-up per 15 minutes).";
+            updateStatsUI();
+            return;
+          } else {
+            // Trigger 1 ad pop-up/smartlink and reset cycle
+            triggerSmartlinkAndCooldown("Ad opened for next 3-signal block (15-min cooldown started).");
+            return;
+          }
+        }
+
+        // Generate signal
+        const sig = computePurpleBeforeBlueSignal(recentRoundsSelect.value, adState.signalsInCycle);
+        adState.signalsInCycle += 1;
+        setAdState(adState);
+
+        signalStageLabel.textContent = "SIGNAL #" + adState.signalsInCycle + " OF " + SIGNALS_PER_AD + " (" + sig.tier + ")";
+        signalValue.textContent = sig.multiplier;
+        signalAdviceLabel.textContent = sig.note;
+
+        const history = loadJSON(STORAGE_KEYS.HISTORY, []);
+        history.unshift({
+          multiplier: sig.multiplier,
+          tier: sig.tier,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        saveJSON(STORAGE_KEYS.HISTORY, history.slice(0, 20));
+
+        renderHistory();
+        updateStatsUI();
+      });
+
+      // Manual Smartlink Button (respects 15-minute cooldown)
+      watchAdBtn.addEventListener("click", function () {
+        const adState = getAdState();
+        if (isCooldownActive(adState)) {
+          const rem = formatDuration(getRemainingCooldownMs(adState));
+          signalAdviceLabel.textContent = "Ad cooldown active (" + rem + " left). Only 1 ad pop-up allowed per 15 minutes.";
+          return;
+        }
+        triggerSmartlinkAndCooldown("Smartlink opened. 15-minute ad cooldown is now active.");
+      });
+
+      // Admin Panel Controls
+      openAdminBtn.addEventListener("click", function () {
+        adminSection.classList.toggle("hidden");
+        if (!adminSection.classList.contains("hidden")) {
+          adminPassInput.value = "";
+        }
+      });
+
+      adminLoginBtn.addEventListener("click", function () {
+        if (adminPassInput.value === ADMIN_PASSWORD) {
+          adminLoginBox.classList.add("hidden");
+          adminDashboardBox.classList.remove("hidden");
+          masterCodeInput.value = localStorage.getItem(STORAGE_KEYS.MASTER_KEY) || "";
+          renderAdminUsers();
+        } else {
+          adminPassInput.value = "";
+          adminPassInput.placeholder = "Invalid admin password";
+        }
+      });
+
+      closeAdminBtn.addEventListener("click", function () {
+        adminDashboardBox.classList.add("hidden");
+        adminLoginBox.classList.remove("hidden");
+        adminSection.classList.add("hidden");
+      });
+
+      saveMasterKeyBtn.addEventListener("click", function () {
+        localStorage.setItem(STORAGE_KEYS.MASTER_KEY, masterCodeInput.value.trim());
+        saveMasterKeyBtn.textContent = "Saved!";
+        setTimeout(function () {
+          saveMasterKeyBtn.textContent = "Save Access Key";
+        }, 1200);
+      });
+
+      function renderAdminUsers() {
+        const users = loadJSON(STORAGE_KEYS.USERS, []);
+        adminUsersList.innerHTML = "";
+
+        if (!users.length) {
+          adminUsersList.innerHTML = '<p class="small-note">No registered users yet.</p>';
+          return;
+        }
+
+        users.forEach(function (u) {
+          const row = document.createElement("div");
+          row.className = "user-row";
+
+          const info = document.createElement("div");
+          info.innerHTML =
+            "<strong>" + escapeHTML(u.name) + "</strong> (" + escapeHTML(u.status.toUpperCase()) + ")<br/>" +
+            "<span>" + escapeHTML(u.contact) + " · " + escapeHTML(u.deviceId) + "</span>";
+
+          const actions = document.createElement("div");
+          actions.className = "user-actions";
+
+          const approveBtn = document.createElement("button");
+          approveBtn.type = "button";
+          approveBtn.className = "btn btn-approve";
+          approveBtn.textContent = "Approve";
+          approveBtn.addEventListener("click", function () {
+            setUserStatus(u.id, "approved");
+          });
+
+          const blockBtn = document.createElement("button");
+          blockBtn.type = "button";
+          blockBtn.className = "btn btn-danger";
+          blockBtn.textContent = "Block";
+          blockBtn.addEventListener("click", function () {
+            setUserStatus(u.id, "blocked");
+          });
+
+          actions.appendChild(approveBtn);
+          actions.appendChild(blockBtn);
+          row.appendChild(info);
+          row.appendChild(actions);
+          adminUsersList.appendChild(row);
+        });
+      }
+
+      function setUserStatus(userId, nextStatus) {
+        const users = loadJSON(STORAGE_KEYS.USERS, []);
+        const idx = users.findIndex((u) => u.id === userId);
+        if (idx >= 0) {
+          users[idx].status = nextStatus;
+          saveJSON(STORAGE_KEYS.USERS, users);
+          renderAdminUsers();
+          syncAccessView();
+        }
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Live timer update for 15-minute cooldown display
+      setInterval(updateStatsUI, 1000);
+
+      // Initial boot
+      syncAccessView();
+    })();
+  </script>
+</body>
+</html>
